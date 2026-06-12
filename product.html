@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Punta Picana Frival — Carnes.cl</title>
+<link rel="stylesheet" href="css/styles.css" />
+<style>
+/* ── Page-level bg fix ── */
+body { background: var(--white); }
+
+/* ── Product gallery sticky ── */
+@media (max-width: 1024px) {
+  .product-container { grid-template-columns: 1fr; gap: 40px; padding: 40px 32px 60px; }
+  .product-gallery { position: static; }
+  .product-tabs-section { padding: 0 32px 60px; }
+  .tab-panel-inner { grid-template-columns: 1fr; gap: 32px; }
+  .related-section { padding: 60px 32px; }
+  .related-grid { grid-template-columns: repeat(2, 1fr); }
+
+}
+@media (max-width: 600px) {
+  .related-grid { grid-template-columns: 1fr; }
+  .weight-pills { gap: 6px; }
+  .weight-pill { padding: 8px 4px; font-size: 10px; }
+  .product-price-block { flex-direction: column; gap: 10px; text-align: center; }
+  .product-total-wrap { text-align: center; }
+  .spec-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Related cards on dark bg ── */
+.related-section .deal-card {
+  background: var(--black-card); border-color: rgba(255,255,255,0.07);
+}
+.related-section .deal-card:hover { border-color: var(--gold-border); }
+.related-section .deal-brand { color: rgba(255,255,255,0.45); }
+.related-section .deal-name { color: var(--white-pure); }
+.related-section .deal-new { color: var(--gold); }
+.related-section .deal-old { color: rgba(255,255,255,0.35); }
+.related-section .deal-unit { color: rgba(255,255,255,0.40); }
+.related-section .deal-img { background: var(--black-lift); }
+.related-section .deal-cta {
+  background: transparent; color: rgba(255,255,255,0.55);
+  border-top-color: rgba(255,255,255,0.07);
+}
+.related-section .deal-cta:hover { background: var(--gold); color: #000; }
+
+/* ── Gallery fade transition ── */
+.gallery-main-img { transition: opacity 0.3s ease, transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+.gallery-main-img.fade-out { opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- ══ BARRA DE ANUNCIO ══════════════════════════════════════════ -->
+<div class="announce">
+  <span>🚚</span>
+  Despacho Gratis desde $45.000 CLP
+  <span class="announce-dot">◆</span>
+  Entrega en 24 Horas
+  <span class="announce-dot">◆</span>
+  Frescura Garantizada en Cada Pedido
+</div>
+
+<!-- ══ NAV ═══════════════════════════════════════════════════════ -->
+<nav id="main-nav">
+  <div class="nav-logo">
+    <a href="index.html">
+      <img src="https://carnes.cl/cdn/shop/files/Logo_Carnes_CL_White.png?v=1729785945&width=250" alt="Carnes.cl" />
+    </a>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Vacuno</a>
+    <a href="#" class="nav-link">Otras Carnes</a>
+    <a href="#" class="nav-link">Hamburguesas</a>
+    <a href="#" class="nav-link">Otros Productos</a>
+    <a href="#" class="nav-link nav-link-oferta">Ofertas</a>
+  </div>
+  <div class="nav-actions">
+    <a href="#" class="nav-wholesale">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Acceso Mayoristas
+    </a>
+    <button class="nav-btn" aria-label="Buscar">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-btn" aria-label="Carro de compras">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-pip"></div>
+    </button>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MOBILE MENU ═══════════════════════════════════════════════ -->
+<div class="nav-mobile-menu" id="nav-mobile-menu" role="dialog" aria-label="Menú de navegación">
+  <a href="index.html" class="nav-mobile-menu-link">Vacuno</a>
+  <a href="#" class="nav-mobile-menu-link">Otras Carnes</a>
+  <a href="#" class="nav-mobile-menu-link">Hamburguesas</a>
+  <a href="#" class="nav-mobile-menu-link">Otros Productos</a>
+  <a href="#" class="nav-mobile-menu-link">Ofertas</a>
+  <div class="nav-mobile-divider"></div>
+  <a href="#" class="nav-mobile-wholesale-link">Acceso Mayoristas</a>
+</div>
+
+<!-- ══ PRODUCT PAGE ═══════════════════════════════════════════════ -->
+<main class="product-main">
+  <div class="product-container">
+
+    <!-- ── Gallery ────────────────────────────────── -->
+    <div class="product-gallery">
+      <div class="gallery-main-wrap" id="gallery-main-wrap">
+        <img
+          id="gallery-main-img"
+          class="gallery-main-img"
+          src="https://carnes.cl/cdn/shop/files/PUNTA_PICANA_FRIVAL.jpg?v=1734011946"
+          alt="Punta Picana Frival — vista principal"
+        />
+        <div class="gallery-zoom-hint">Pasa el cursor para ampliar</div>
+      </div>
+      <div class="gallery-thumbs">
+        <button class="gallery-thumb active" data-src="https://carnes.cl/cdn/shop/files/PUNTA_PICANA_FRIVAL.jpg?v=1734011946" aria-label="Imagen 1">
+          <img src="https://carnes.cl/cdn/shop/files/PUNTA_PICANA_FRIVAL.jpg?v=1734011946" alt="Punta Picana Frival 1" />
+        </button>
+        <button class="gallery-thumb" data-src="https://carnes.cl/cdn/shop/files/PUNTA_PICANA_FRIVAL1.jpg?v=1734011982" aria-label="Imagen 2">
+          <img src="https://carnes.cl/cdn/shop/files/PUNTA_PICANA_FRIVAL1.jpg?v=1734011982" alt="Punta Picana Frival 2" />
+        </button>
+        <button class="gallery-thumb" data-src="https://carnes.cl/cdn/shop/files/Vacuno-image-CarneCl.webp" aria-label="Imagen de familia">
+          <img src="images/Vacuno-image-CarneCl.webp" alt="Colección Vacuno" />
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Product Info ────────────────────────────── -->
+    <div class="product-info" id="product-info">
+
+      <nav class="breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <a href="#">Vacuno</a>
+        <span>/</span>
+        <strong>Punta Picana Frival</strong>
+      </nav>
+
+      <div class="product-brand-row">
+        <span class="product-brand-badge">FRIVAL</span>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <a href="#reviews">6 reseñas</a>
+        </div>
+      </div>
+
+      <h1 class="product-title">Punta Picana<br><em style="color:var(--gold);font-style:italic;">Frival</em></h1>
+
+      <div class="product-badges">
+        <span class="p-badge">Origen Chile</span>
+        <span class="p-badge">Al Vacío</span>
+        <span class="p-badge">Producto Fresco</span>
+        <span class="p-badge">Sin Aditivos</span>
+      </div>
+
+      <!-- Price block -->
+      <div class="product-price-block">
+        <div>
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:6px;">Precio por kilo</div>
+          <div class="product-unit-price">$14.990 <em>/kg</em></div>
+        </div>
+        <div class="product-total-wrap">
+          <span class="product-total-label">Total estimado</span>
+          <div class="product-total-price" id="total-price">$16.489</div>
+        </div>
+      </div>
+
+      <!-- Weight selector -->
+      <div class="weight-selector-wrap">
+        <div class="weight-selector-label">
+          Peso seleccionado: <strong id="selected-weight-label">1.0–1.2 kg</strong>
+        </div>
+        <div class="weight-pills">
+          <button class="weight-pill" data-label="0.8–1.0 kg" data-total="13491">0.8–1.0 kg</button>
+          <button class="weight-pill active" data-label="1.0–1.2 kg" data-total="16489">1.0–1.2 kg</button>
+          <button class="weight-pill" data-label="1.2–1.4 kg" data-total="19487">1.2–1.4 kg</button>
+          <button class="weight-pill" data-label="1.4–1.6 kg" data-total="22485">1.4–1.6 kg</button>
+          <button class="weight-pill" data-label="1.6–1.8 kg" data-total="25483">1.6–1.8 kg</button>
+        </div>
+      </div>
+
+      <!-- Quantity + Add to cart -->
+      <div class="qty-add-row">
+        <div class="qty-control">
+          <button class="qty-btn" id="qty-dec">−</button>
+          <span class="qty-val" id="qty-val">1</span>
+          <button class="qty-btn" id="qty-inc">+</button>
+        </div>
+        <button class="add-cart-btn" id="add-to-cart">Agregar al Carro →</button>
+      </div>
+
+      <a href="#" class="wholesale-inquiry-link">¿Compras al por mayor? Solicitar cotización mayorista</a>
+
+      <!-- Trust row -->
+      <div class="product-trust-row">
+        <div class="trust-item">
+          <strong>Cadena de Frío</strong>
+          Garantizada 0–4 °C
+        </div>
+        <div class="trust-item">
+          <strong>Despacho</strong>
+          24–48 horas hábiles
+        </div>
+        <div class="trust-item">
+          <strong>Origen</strong>
+          Certificado Chile
+        </div>
+      </div>
+
+    </div><!-- / product-info -->
+  </div><!-- / product-container -->
+
+  <!-- ══ TABS ══════════════════════════════════════════════════════ -->
+  <div class="product-tabs-section">
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="descripcion">Descripción</button>
+      <button class="tab-btn" data-tab="origen">Origen &amp; Trazabilidad</button>
+      <button class="tab-btn" data-tab="coccion">Sugerencia de Cocción</button>
+    </div>
+
+    <!-- Tab: Descripción -->
+    <div class="tab-panel active" id="tab-descripcion">
+      <div class="tab-panel-inner">
+        <div class="tab-panel-body">
+          <h3>Un Corte con Carácter Propio</h3>
+          <p>La Punta Picana Frival es uno de los cortes más apreciados de la gastronomía chilena y argentina. Extraída del cuarto trasero del vacuno, se caracteriza por su singular tapa de grasa infiltrada que aporta una jugosidad incomparable durante la cocción.</p>
+          <p>Frival selecciona este corte en el punto óptimo de maduración, envasándolo al vacío para preservar todos sus aromas y propiedades organolépticas hasta el momento en que llegue a tu mesa.</p>
+          <ul>
+            <li>Corte del cuarto trasero con tapa de grasa protectora</li>
+            <li>Maduración controlada para mayor terneza</li>
+            <li>Envasado al vacío con fecha de procesado visible</li>
+            <li>Sin conservantes, sin aditivos, 100% natural</li>
+            <li>Peso variable — se cobra según peso real entregado</li>
+          </ul>
+        </div>
+        <div class="tab-panel-aside">
+          <h4>Especificaciones del Producto</h4>
+          <div class="spec-grid">
+            <div class="spec-item"><dt>Corte</dt><dd>Punta Picana</dd></div>
+            <div class="spec-item"><dt>Marca</dt><dd>Frival</dd></div>
+            <div class="spec-item"><dt>Especie</dt><dd>Vacuno</dd></div>
+            <div class="spec-item"><dt>Origen</dt><dd>Chile</dd></div>
+            <div class="spec-item"><dt>Estado</dt><dd>Fresco</dd></div>
+            <div class="spec-item"><dt>Envase</dt><dd>Al Vacío</dd></div>
+            <div class="spec-item"><dt>Temperatura</dt><dd>0 – 4 °C</dd></div>
+            <div class="spec-item"><dt>Precio</dt><dd>$14.990 / kg</dd></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Origen -->
+    <div class="tab-panel" id="tab-origen">
+      <div class="tab-panel-inner">
+        <div class="tab-panel-body">
+          <h3>Trazabilidad Completa</h3>
+          <p>Frival trabaja directamente con productores ganaderos seleccionados en las principales regiones ganaderas de Chile, garantizando bienestar animal y prácticas responsables desde el campo hasta la faena.</p>
+          <p>Cada pieza cuenta con trazabilidad de origen certificada, lo que te permite conocer exactamente dónde fue producida y cómo llegó a tus manos.</p>
+          <ul>
+            <li>Productores ganaderos certificados y auditados</li>
+            <li>Alimentación a base de pasto y granos naturales</li>
+            <li>Faena bajo normas sanitarias del SAG</li>
+            <li>Cadena de frío ininterrumpida 0–4 °C</li>
+            <li>Trazabilidad con código de lote en cada envase</li>
+          </ul>
+        </div>
+        <div class="tab-panel-aside">
+          <div class="origin-map-card">
+            <div class="origin-flag">🇨🇱</div>
+            <h4>Producido en Chile</h4>
+            <p>Ganado criado en las regiones ganaderas de Chile central y sur, con alimentación mixta y acceso a pasturas naturales durante todo el año.</p>
+          </div>
+          <div style="margin-top:16px;padding:16px;border:1px solid var(--gold-border);border-radius:var(--r-md);background:rgba(212,175,55,0.06);">
+            <h4 style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600;">Certificaciones</h4>
+            <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.8;">
+              ◆ Resolución SAG<br>
+              ◆ Norma Chilena NCh 2836<br>
+              ◆ BPA — Buenas Prácticas Agrícolas
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Cocción -->
+    <div class="tab-panel" id="tab-coccion">
+      <div class="tab-panel-inner">
+        <div class="tab-panel-body">
+          <h3>Consejos de Preparación</h3>
+          <p>La Punta Picana Frival es un corte versátil, ideal para la parrilla como protagonista o en sartén para una preparación más rápida y controlada. Aquí nuestras recomendaciones para obtener el mejor resultado.</p>
+          <ul>
+            <li><strong>Descanso previo:</strong> Saca el corte del refrigerador 30–45 min antes de cocinar para que alcance temperatura ambiente.</li>
+            <li><strong>La tapa de grasa:</strong> Siempre cocina primero el lado de la grasa hasta que esté dorada y crujiente — esto aporta sabor y jugosidad al corte.</li>
+            <li><strong>Sal gruesa y punto:</strong> Sazona con sal gruesa justo antes de poner al fuego. Punto recomendado: jugoso (55–58 °C interno).</li>
+            <li><strong>Reposo final:</strong> Deja reposar la pieza 5–10 min antes de cortar, cubierta con papel aluminio.</li>
+          </ul>
+        </div>
+        <div class="tab-panel-aside">
+          <h4>Métodos de Cocción</h4>
+          <div class="cooking-method-row">
+            <div class="cooking-method">
+              <div class="cooking-method-icon">🔥</div>
+              <div class="cooking-method-temp">200°C</div>
+              <div class="cooking-method-label">Parrilla</div>
+            </div>
+            <div class="cooking-method">
+              <div class="cooking-method-icon">🍳</div>
+              <div class="cooking-method-temp">Alta</div>
+              <div class="cooking-method-label">Sartén</div>
+            </div>
+            <div class="cooking-method">
+              <div class="cooking-method-icon">♨️</div>
+              <div class="cooking-method-temp">180°C</div>
+              <div class="cooking-method-label">Horno</div>
+            </div>
+          </div>
+          <div style="margin-top:20px;padding:16px;border:1px solid var(--gold-border);border-radius:var(--r-md);background:rgba(212,175,55,0.06);">
+            <h4 style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600;">Temperaturas Internas</h4>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <span style="color:rgba(255,255,255,0.6);">Jugoso (recomendado)</span>
+                <span style="color:var(--white-pure);font-weight:600;">55–58 °C</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <span style="color:rgba(255,255,255,0.6);">Medio</span>
+                <span style="color:var(--white-pure);font-weight:600;">60–65 °C</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <span style="color:rgba(255,255,255,0.6);">Bien cocido</span>
+                <span style="color:var(--white-pure);font-weight:600;">70+ °C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="reviews-section" id="reviews">
+      <div class="reviews-header">
+        <h3>Reseñas de Clientes</h3>
+        <div class="reviews-avg">
+          <span class="reviews-avg-score">5.0</span>
+          <div>
+            <div class="reviews-avg-stars">★★★★★</div>
+            <div class="reviews-avg-count">Basado en 6 reseñas</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-list">
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Rodrigo M.</span>
+            <span class="review-date">Diciembre 2024</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-body">Excelente calidad. La tapa de grasa perfectamente proporcionada y el corte muy fresco. Lo hice a la parrilla 15 minutos por lado y quedó jugoso. Definitivamente lo recomiendo.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Carmen L.</span>
+            <span class="review-date">Noviembre 2024</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-body">Primera vez comprando y quedé muy satisfecha. El envase al vacío llegó impecable, temperatura perfecta. Lo preparé al horno y fue un éxito en la reunión familiar.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Jorge A.</span>
+            <span class="review-date">Octubre 2024</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-body">Compro regularmente para mi restaurante. La consistencia de Frival es incomparable. Siempre llega fresco y el corte es uniforme. Muy buena relación precio-calidad considerando la calidad premium.</p>
+        </div>
+      </div>
+    </div>
+  </div><!-- / product-tabs-section -->
+
+  <!-- ══ PRODUCTOS RELACIONADOS ═══════════════════════════════════ -->
+  <section class="related-section">
+    <div class="eyebrow" style="margin-bottom:16px;">
+      <span style="color:rgba(255,255,255,0.5);">Cortes Seleccionados</span>
+    </div>
+    <h2 class="sec-title" style="color:var(--white-pure);margin-bottom:0;">También te puede <em>interesar</em></h2>
+    <div class="related-grid">
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/ARRACHERA_TB_5.png?v=1781099102" alt="Arrachera" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/arrachera.jpg?v=1733974389" alt="Arrachera hover" />
+        </div>
+        <span class="deal-pct-badge">20% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Torobayo</div>
+          <div class="deal-name">Arrachera Premium</div>
+          <div class="deal-prices"><span class="deal-new">$7.945</span><span class="deal-old">$9.945</span><span class="deal-unit">CLP / kg</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Asado_de_tira_ancho_nacional_01.jpg?v=1744209061" alt="Asado de Tira" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Asado_de_tira_angosto_02.jpg?v=1744209131" alt="Asado hover" />
+        </div>
+        <span class="deal-pct-badge">25% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Nacional Premium</div>
+          <div class="deal-name">Asado de Tira Ancho</div>
+          <div class="deal-prices"><span class="deal-new">$9.490</span><span class="deal-old">$12.490</span><span class="deal-unit">CLP / kg</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Pastrami_Bagual_Negro.png?v=1777916056" alt="Pastrami" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Panceta_parrillera.png?v=1777915579" alt="Pastrami hover" />
+        </div>
+        <span class="deal-pct-badge">16% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Bagual Negro</div>
+          <div class="deal-name">Pastrami Laminado 200g</div>
+          <div class="deal-prices"><span class="deal-new">$3.990</span><span class="deal-old">$4.990</span><span class="deal-unit">CLP / und</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/trozos_de_panceta_bagual_negro.png?v=1777917212" alt="Trozos Panceta" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Panceta_parrillera.png?v=1777915579" alt="Trozos hover" />
+        </div>
+        <span class="deal-pct-badge">16% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Bagual Negro</div>
+          <div class="deal-name">Panceta Parrillera 300g</div>
+          <div class="deal-prices"><span class="deal-new">$2.249</span><span class="deal-old">$2.690</span><span class="deal-unit">CLP / und</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+    </div>
+  </section>
+
+</main><!-- / product-main -->
+
+
+<!-- ══ NEWSLETTER ══════════════════════════════════════════════════ -->
+<div class="newsletter-section">
+  <div class="newsletter-eyebrow"><span>Club Carnes.cl</span></div>
+  <h2 class="newsletter-title">Recetas Exclusivas + <em>Ofertas Anticipadas</em></h2>
+  <p class="newsletter-sub">Únete a nuestra comunidad y sé el primero en conocer nuestras promociones semanales.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Tu correo electrónico" />
+    <button class="newsletter-btn">Suscribirme</button>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://carnes.cl/cdn/shop/files/Logo_Carnes_CL_White.png?v=1729785945&width=250" alt="Carnes.cl" />
+      <p>Tu destino premium de carnes en Chile. Cortes seleccionados con origen trazable y frescura garantizada en todo el país.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Categorías</h4>
+      <a href="#">Vacuno</a>
+      <a href="#">Cerdo</a>
+      <a href="#">Aves</a>
+      <a href="#">Hamburguesas</a>
+      <a href="#">Pescados y Mariscos</a>
+    </div>
+    <div class="footer-col">
+      <h4>Información</h4>
+      <a href="#">Sobre Nosotros</a>
+      <a href="#">Política de Envíos</a>
+      <a href="#">Devoluciones</a>
+      <a href="#">Términos y Condiciones</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="#">contacto@carnes.cl</a>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Carnes.cl · Todos los derechos reservados</p>
+    <img src="https://carnes.cl/cdn/shop/files/webpay-plus.jpg?v=1614318552&width=150" alt="Webpay Plus" class="footer-payment" />
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+(function () {
+  // ── Weight pills ──────────────────────────────────────────────
+  const pills       = document.querySelectorAll('.weight-pill');
+  const totalEl     = document.getElementById('total-price');
+  const weightLabel = document.getElementById('selected-weight-label');
+  const stickyLabel = document.getElementById('sticky-price-label');
+  const UNIT        = 14990;
+  let selectedPill  = document.querySelector('.weight-pill.active');
+
+  function fmt(n) {
+    return '$' + n.toLocaleString('es-CL');
+  }
+
+  function selectPill(pill) {
+    pills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    selectedPill = pill;
+    const total = parseInt(pill.dataset.total, 10);
+    const label = pill.dataset.label;
+    totalEl.textContent = fmt(total);
+    weightLabel.textContent = label;
+    stickyLabel.textContent = fmt(UNIT) + '/kg · ' + label + ' seleccionado';
+    updateQtyTotal();
+  }
+
+  pills.forEach(p => p.addEventListener('click', () => selectPill(p)));
+
+  // ── Quantity control ────────────────────────────────────────
+  const decBtn = document.getElementById('qty-dec');
+  const incBtn = document.getElementById('qty-inc');
+  const qtyEl  = document.getElementById('qty-val');
+  let qty = 1;
+
+  function updateQtyTotal() {
+    if (!selectedPill) return;
+    const unitTotal = parseInt(selectedPill.dataset.total, 10);
+    totalEl.textContent = fmt(unitTotal * qty);
+  }
+
+  decBtn.addEventListener('click', () => { if (qty > 1) { qty--; qtyEl.textContent = qty; updateQtyTotal(); } });
+  incBtn.addEventListener('click', () => { qty++; qtyEl.textContent = qty; updateQtyTotal(); });
+
+  // ── Gallery thumbnails ───────────────────────────────────────
+  const thumbs  = document.querySelectorAll('.gallery-thumb');
+  const mainImg = document.getElementById('gallery-main-img');
+
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      thumbs.forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+      mainImg.classList.add('fade-out');
+      setTimeout(() => {
+        mainImg.src = thumb.dataset.src;
+        mainImg.classList.remove('fade-out');
+      }, 280);
+    });
+  });
+
+  // ── Product tabs ─────────────────────────────────────────────
+  const tabBtns   = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ── Add to cart feedback ─────────────────────────────────────
+  const mainBtn = document.getElementById('add-to-cart');
+  function cartFeedback(btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Agregado';
+    btn.style.background = '#1a9e50';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+    }, 1800);
+  }
+
+  mainBtn.addEventListener('click', () => cartFeedback(mainBtn));
+})();
+</script>
+</body>
+</html>

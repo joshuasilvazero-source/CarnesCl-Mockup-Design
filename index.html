@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carnes.cl — Rediseño Premium</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ══ BARRA DE ANUNCIO ══════════════════════════════════════════ -->
+<div class="announce">
+  <span>🚚</span>
+  Despacho Gratis desde $45.000 CLP
+  <span class="announce-dot">◆</span>
+  Entrega en 24 Horas
+  <span class="announce-dot">◆</span>
+  Frescura Garantizada en Cada Pedido
+</div>
+
+<!-- ══ NAV ═══════════════════════════════════════════════════════ -->
+<nav id="main-nav">
+  <div class="nav-logo">
+    <img src="https://carnes.cl/cdn/shop/files/Logo_Carnes_CL_White.png?v=1729785945&width=250" alt="Carnes.cl" />
+  </div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active">Vacuno</a>
+    <a href="#" class="nav-link">Otras Carnes</a>
+    <a href="#" class="nav-link">Hamburguesas</a>
+    <a href="#" class="nav-link">Otros Productos</a>
+    <a href="#" class="nav-link nav-link-oferta">Ofertas</a>
+  </div>
+  <div class="nav-actions">
+    <a href="#" class="nav-wholesale">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Acceso Mayoristas
+    </a>
+    <button class="nav-btn" aria-label="Buscar">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-btn" aria-label="Carro de compras">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-pip"></div>
+    </button>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MOBILE MENU ═══════════════════════════════════════════════ -->
+<div class="nav-mobile-menu" id="nav-mobile-menu" role="dialog" aria-label="Menú de navegación">
+  <a href="#" class="nav-mobile-menu-link">Vacuno</a>
+  <a href="#" class="nav-mobile-menu-link">Otras Carnes</a>
+  <a href="#" class="nav-mobile-menu-link">Hamburguesas</a>
+  <a href="#" class="nav-mobile-menu-link">Otros Productos</a>
+  <a href="#" class="nav-mobile-menu-link">Ofertas</a>
+  <div class="nav-mobile-divider"></div>
+  <a href="#" class="nav-mobile-wholesale-link">Acceso Mayoristas</a>
+</div>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline>
+      <source src="http://localhost:8765/CarnesCl-Hero-Video.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      La Mejor Carne,<br>
+      <em>Directo a tu Mesa</em>
+    </h1>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">Ver Catálogo</a>
+      <a href="#" class="btn-black">Cotizar al Por Mayor</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATEGORÍAS VISUALES ════════════════════════════════════════ -->
+<section class="section-white">
+  <div class="sec-head-row">
+    <div>
+      <div class="eyebrow"><span>Nuestras Categorías</span></div>
+      <h2 class="sec-title on-light">Explora por <em>Tipo de Carne</em></h2>
+    </div>
+    <a href="#" class="see-all">Ver Todo →</a>
+  </div>
+
+  <div class="cat-icon-nav">
+    <a class="cat-icon-item" href="#">
+      <div class="cat-icon-wrap"><img src="https://carnes.cl/cdn/shop/files/Vacuno_9f51d6f1-57fd-4da5-a607-c33869831787.png?v=1730854090" alt="Vacuno" /></div>
+      <span>Vacuno</span>
+    </a>
+    <a class="cat-icon-item" href="#">
+      <div class="cat-icon-wrap"><img src="https://carnes.cl/cdn/shop/files/Cerdo_16e2a124-8312-4eb3-ba87-24b4abad5832.png?v=1730853971" alt="Cerdo" /></div>
+      <span>Cerdo</span>
+    </a>
+    <a class="cat-icon-item" href="#">
+      <div class="cat-icon-wrap"><img src="https://carnes.cl/cdn/shop/files/Ave.png?v=1730853887" alt="Aves" /></div>
+      <span>Aves</span>
+    </a>
+    <a class="cat-icon-item" href="#">
+      <div class="cat-icon-wrap"><img src="https://carnes.cl/cdn/shop/files/Hamburguesas.png?v=1730853999" alt="Hamburguesas" /></div>
+      <span>Hamburguesas</span>
+    </a>
+    <a class="cat-icon-item" href="#">
+      <div class="cat-icon-wrap"><img src="https://carnes.cl/cdn/shop/files/Pescados.png?v=1730854058" alt="Pescados" /></div>
+      <span>Pescados</span>
+    </a>
+    <a class="cat-icon-item" href="#">
+      <div class="cat-icon-wrap"><img src="https://carnes.cl/cdn/shop/files/Queso.png?v=1738163956" alt="Quesos" /></div>
+      <span>Quesos</span>
+    </a>
+    <a class="cat-icon-item" href="#">
+      <div class="cat-icon-wrap"><img src="https://carnes.cl/cdn/shop/files/Interiores.png?v=1730854032" alt="Interiores" /></div>
+      <span>Interiores</span>
+    </a>
+  </div>
+
+  <div class="cat-cards">
+    <div class="cat-card wide">
+      <img src="images/Vacuno-image-CarneCl.webp" alt="Vacuno" />
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-body"><div class="cat-card-label">Premium</div><div class="cat-card-name">Vacuno</div><div class="cat-card-sub">Lomo, Punta Picana, Entraña y más</div></div>
+    </div>
+    <div class="cat-card">
+      <img src="https://carnes.cl/cdn/shop/files/Panceta_parrillera.png?v=1777915579" alt="Cerdo" />
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-body"><div class="cat-card-label">Selección</div><div class="cat-card-name">Cerdo</div><div class="cat-card-sub">Panceta, Costillar y más</div></div>
+    </div>
+    <div class="cat-card">
+      <img src="images/Hamburger-image-CarnesCl.webp" alt="Hamburguesas" />
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-body"><div class="cat-card-label">Favorito</div><div class="cat-card-name">Hamburguesas</div><div class="cat-card-sub">Artesanales y Congeladas</div></div>
+    </div>
+    <div class="cat-card">
+      <img src="https://carnes.cl/cdn/shop/files/Pastrami_Bagual_Negro.png?v=1777916056" alt="Gourmet" />
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-body"><div class="cat-card-label">Gourmet</div><div class="cat-card-name">Otros Productos</div><div class="cat-card-sub">Pastrami, Quesos, Cheesecakes</div></div>
+    </div>
+    <div class="cat-card">
+      <img src="images/Fish-image-CarneCl.webp" alt="Pescados" />
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-body"><div class="cat-card-label">Del Mar</div><div class="cat-card-name">Pescados y Mariscos</div><div class="cat-card-sub">Frescos y seleccionados</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ══ CORTES DESTACADOS ══════════════════════════════════════════ -->
+<section class="section-dark">
+  <div class="sec-head-row">
+    <div>
+      <div class="eyebrow"><span>Cortes Destacados</span></div>
+      <h2 class="sec-title on-dark">Los Más <em>Solicitados</em></h2>
+    </div>
+    <a href="#" class="see-all">Ver Todo →</a>
+  </div>
+  <div class="product-grid">
+    <a href="product.html" class="product-card product-card--link" style="text-decoration:none;display:flex;flex-direction:column;">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/PUNTA_PICANA_FRIVAL.jpg?v=1734011971" alt="Punta Picana" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/PUNTA_PICANA_FRIVAL1.jpg?v=1734011982" alt="Punta Picana" />
+        <span class="badge badge-outline">33% Off</span>
+      </div>
+      <div class="product-body"><div class="product-brand">Frival</div><div class="product-name">Punta Picana</div><div class="product-price-row"><span class="product-price">$14.990</span><span class="product-price-old">$22.485 CLP</span><span class="product-unit">CLP / kg</span></div></div>
+      <button class="product-cta" onclick="event.preventDefault()">Agregar al Carro</button>
+    </a>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/arrachera.jpg?v=1733974389" alt="Arrachera" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/f0011f91-1c97-4cd1-b7b6-f842d0b45a36.png?v=1744906196" alt="Arrachera" />
+        <span class="badge badge-gold">Nuevo</span>
+      </div>
+      <div class="product-body"><div class="product-brand">Torobayo</div><div class="product-name">Arrachera Premium</div><div class="product-price-row"><span class="product-price">$16.990</span><span class="product-unit">CLP / kg</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/ChurrascoPosta.jpg?v=1753889639" alt="Churrasco" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Captura_de_pantalla_2025-07-30_113339.png?v=1753889639" alt="Churrasco" />
+      </div>
+      <div class="product-body"><div class="product-brand">Gorina</div><div class="product-name">Churrasco Posta</div><div class="product-price-row"><span class="product-price">$11.990</span><span class="product-unit">CLP / kg</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Asiento_Frival.jpg?v=1734008572" alt="Asiento" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Asiento_Frival_2.jpg?v=1734008590" alt="Asiento" />
+        <span class="badge badge-gold">Destacado</span>
+      </div>
+      <div class="product-body"><div class="product-brand">Frival</div><div class="product-name">Asiento de Vacuno</div><div class="product-price-row"><span class="product-price">$13.490</span><span class="product-unit">CLP / kg</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OFERTAS DE LA SEMANA ═══════════════════════════════════════ -->
+<section class="deals-section">
+  <div class="deals-nav">
+    <div>
+      <div class="eyebrow"><span>Ofertas de la Semana</span></div>
+      <h2 class="sec-title on-light">Precios que <em>No Puedes Perder</em></h2>
+    </div>
+  </div>
+
+  <div class="deals-carousel-outer">
+    <button class="carousel-side-btn" id="deals-prev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="deals-carousel-wrapper">
+      <div class="deals-carousel-track" id="deals-track">
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/IMG_3787.jpg?v=1778613759" alt="Arrachera" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/IMG_3427.jpg?v=1778613791" alt="Arrachera" />
+        </div>
+        <span class="deal-pct-badge">20% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Torobayo</div>
+          <div class="deal-name">Arrachera Premium</div>
+          <div class="deal-prices"><span class="deal-new">$7.945</span><span class="deal-old">$9.945</span><span class="deal-unit">CLP / kg</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Panceta_parrillera.png?v=1777915579" alt="Panceta" />
+          <img class="img-hover"   src="https://cdn.shopify.com/s/files/1/0464/0020/9062/files/ChatGPT_Image_4_mar_2026_09_27_54_a.m..jpg?v=1772641118" alt="Panceta" />
+        </div>
+        <span class="deal-pct-badge">16% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Bagual Negro</div>
+          <div class="deal-name">Panceta Parrillera 300g</div>
+          <div class="deal-prices"><span class="deal-new">$2.249</span><span class="deal-old">$2.690</span><span class="deal-unit">CLP / und</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/trozos_de_panceta_bagual_negro.png?v=1777917212" alt="Trozos Panceta" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/trozos_de_panceta_bagual_negro.png?v=1777917212" alt="Trozos Panceta" />
+        </div>
+        <span class="deal-pct-badge">16% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Bagual Negro</div>
+          <div class="deal-name">Trozos de Panceta 300g</div>
+          <div class="deal-prices"><span class="deal-new">$2.090</span><span class="deal-old">$2.490</span><span class="deal-unit">CLP / und</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Pastrami_Bagual_Negro.png?v=1777916056" alt="Pastrami" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/pastrami_01.jpg?v=1757361481" alt="Pastrami" />
+        </div>
+        <span class="deal-pct-badge">16% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Bagual Negro</div>
+          <div class="deal-name">Pastrami Laminado 200g</div>
+          <div class="deal-prices"><span class="deal-new">$3.990</span><span class="deal-old">$4.990</span><span class="deal-unit">CLP / und</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Asado_de_tira_ancho_nacional_01.jpg?v=1744209061" alt="Asado de Tira" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Asado_de_tira_ancho_nacional_02.jpg?v=1744209061" alt="Asado de Tira" />
+        </div>
+        <span class="deal-pct-badge">25% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Nacional Premium</div>
+          <div class="deal-name">Asado de Tira Ancho</div>
+          <div class="deal-prices"><span class="deal-new">$9.490</span><span class="deal-old">$12.490</span><span class="deal-unit">CLP / kg</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Cheesecake_sabor_original.jpg?v=1769180220" alt="Cheesecake Original" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Cheesecake_sabor_original_2.jpg?v=1769180233" alt="Cheesecake Original" />
+        </div>
+        <span class="deal-pct-badge">20% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Postres Premium</div>
+          <div class="deal-name">Cheesecake Original 411g</div>
+          <div class="deal-prices"><span class="deal-new">$11.190</span><span class="deal-old">$13.990</span><span class="deal-unit">CLP / und</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      <div class="deal-card">
+        <div class="deal-img">
+          <img class="img-primary" src="https://carnes.cl/cdn/shop/files/StrawTopped_Wedge_Front.jpg?v=1769179613" alt="Cheesecake Frutilla" />
+          <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/straw_2.jpg?v=1769179613" alt="Cheesecake Frutilla" />
+        </div>
+        <span class="deal-pct-badge">20% Off</span>
+        <div class="deal-body">
+          <div class="deal-brand">Postres Premium</div>
+          <div class="deal-name">Cheesecake Frutilla 390g</div>
+          <div class="deal-prices"><span class="deal-new">$11.190</span><span class="deal-old">$13.990</span><span class="deal-unit">CLP / und</span></div>
+        </div>
+        <button class="deal-cta">Agregar al Carro</button>
+      </div>
+
+      </div>
+    </div>
+    <button class="carousel-side-btn" id="deals-next" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="carousel-dots" id="deals-dots"></div>
+</section>
+
+<!-- ══ POSTRES Y CONGELADOS ═══════════════════════════════════════ -->
+<section class="section-dark">
+  <div class="sec-head-row">
+    <div>
+      <div class="eyebrow"><span>Postres y Congelados</span></div>
+      <h2 class="sec-title on-dark">El Toque <em>Dulce Final</em></h2>
+    </div>
+    <a href="#" class="see-all">Ver Todo →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Cheesecake_sabor_original.jpg?v=1769180220" alt="Cheesecake Original" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Cheesecake_sabor_original_2.jpg?v=1769180233" alt="Cheesecake Original" />
+        <span class="badge badge-gold">Favorito</span>
+      </div>
+      <div class="product-body"><div class="product-brand">Postres</div><div class="product-name">Cheesecake Sabor Original</div><div class="product-price-row"><span class="product-price">$12.990</span><span class="product-unit">CLP / unidad</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/6-White-Chocalate-Rasberry-Cheesecake.jpg?v=1768415635" alt="Cheesecake Chocolate Blanco" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/wcr_picnic_whole_slice_JPG.jpg?v=1770229985" alt="Cheesecake Chocolate Blanco" />
+        <span class="badge badge-gold">Nuevo</span>
+      </div>
+      <div class="product-body"><div class="product-brand">Postres</div><div class="product-name">Cheesecake Chocolate Blanco y Frambuesa</div><div class="product-price-row"><span class="product-price">$14.990</span><span class="product-unit">CLP / unidad</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/StrawTopped_Wedge_Front.jpg?v=1769179613" alt="Cheesecake Frutilla" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/straw_2.jpg?v=1769179613" alt="Cheesecake Frutilla" />
+      </div>
+      <div class="product-body"><div class="product-brand">Postres</div><div class="product-name">Cheesecake de Frutilla</div><div class="product-price-row"><span class="product-price">$13.990</span><span class="product-unit">CLP / unidad</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/Cheesecake_chocolate_blanco_frambuesa_y_trufa.jpg?v=1769180003" alt="Cheesecake Trufa" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/Cheesecake_chocolate_blanco_frambuesa_y_trufa_02.jpg?v=1769179995" alt="Cheesecake Trufa" />
+        <span class="badge badge-outline">20% Off</span>
+      </div>
+      <div class="product-body"><div class="product-brand">Postres</div><div class="product-name">Cheesecake Frambuesa y Trufa</div><div class="product-price-row"><span class="product-price">$11.990</span><span class="product-price-old">$14.990 CLP</span><span class="product-unit">CLP / u.</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HAMBURGUESAS Y CONGELADOS ══════════════════════════════════ -->
+<section class="section-white">
+  <div class="sec-head-row">
+    <div>
+      <div class="eyebrow"><span>Hamburguesas y Congelados</span></div>
+      <h2 class="sec-title on-light">Artesanales, <em>Sin Compromiso</em></h2>
+    </div>
+    <a href="#" class="see-all">Ver Todo →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/1-HB-100g-premium-PV-1559X1039.png?v=1779980816" alt="Hamburguesa 100g" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/HamburguesasPremiumPAMPAVERDE_36unx100g.png?v=1772630463" alt="Hamburguesa 100g" />
+      </div>
+      <div class="product-body"><div class="product-brand">PampaVerde</div><div class="product-name">Hamburguesa Premium 100g</div><div class="product-price-row"><span class="product-price">$4.990</span><span class="product-unit">CLP / unidad</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/1-HB-150g-premium-PV-1559X1039.png?v=1779985566" alt="Hamburguesa 150g" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/HamburguesaspremiumPAMPAVERDE_24unx150g.png?v=1772630482" alt="Hamburguesa 150g" />
+        <span class="badge badge-gold">Popular</span>
+      </div>
+      <div class="product-body"><div class="product-brand">PampaVerde</div><div class="product-name">Hamburguesa Premium 150g</div><div class="product-price-row"><span class="product-price">$6.490</span><span class="product-unit">CLP / unidad</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/1-HB-185g-premium-PV-1559X1039.png?v=1779981229" alt="Hamburguesa 185g" />
+        <img class="img-hover"   src="https://cdn.shopify.com/s/files/1/0464/0020/9062/files/T-rex185g..png?v=1772630489" alt="Hamburguesa 185g" />
+      </div>
+      <div class="product-body"><div class="product-brand">PampaVerde</div><div class="product-name">Hamburguesa Premium 185g</div><div class="product-price-row"><span class="product-price">$7.990</span><span class="product-unit">CLP / unidad</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <img class="img-primary" src="https://carnes.cl/cdn/shop/files/1-HB-225g-premium-PV-1559X1039.png?v=1779985650" alt="Hamburguesa 225g" />
+        <img class="img-hover"   src="https://carnes.cl/cdn/shop/files/HamburguesaspremiumPAMPAVERDE_20undx225g.png?v=1772630497" alt="Hamburguesa 225g" />
+        <span class="badge badge-outline">Nuevo</span>
+      </div>
+      <div class="product-body"><div class="product-brand">PampaVerde</div><div class="product-name">Hamburguesa Premium 225g</div><div class="product-price-row"><span class="product-price">$8.990</span><span class="product-unit">CLP / unidad</span></div></div>
+      <button class="product-cta">Agregar al Carro</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ B2B MAYORISTAS ════════════════════════════════════════════ -->
+<section class="b2b-section b2b-centered">
+  <div class="b2b-center">
+    <div class="eyebrow" style="justify-content:center;"><span>Para Empresas y Distribuidores</span></div>
+    <h2 class="b2b-title" style="text-align:center;">Tu Proveedor de Carnes <em>Premium al Por Mayor</em></h2>
+    <p class="b2b-desc" style="text-align:center;margin:0 auto 24px;max-width:600px;">Abastecemos restaurantes, hoteles, casinos y distribuidores con los mejores cortes de Chile. Cuenta ejecutiva asignada, cadena de frío certificada y condiciones a tu medida.</p>
+    <ul class="b2b-benefits" style="max-width:520px;margin:0 auto 32px;">
+      <li class="b2b-benefit-item">Precios mayoristas escalonados según volumen</li>
+      <li class="b2b-benefit-item">Despacho programado semanal o quincenal</li>
+      <li class="b2b-benefit-item">Ejecutivo de cuenta dedicado para tu negocio</li>
+      <li class="b2b-benefit-item">Facturación con crédito a 30 y 60 días</li>
+    </ul>
+    <div class="b2b-ctas" style="justify-content:center;">
+      <a href="#" class="btn-primary">Abrir Cuenta Mayorista &rarr;</a>
+      <a href="#" class="btn-secondary">Hablar con un Ejecutivo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TIPO DE COCCIÓN ════════════════════════════════════════════ -->
+<section class="section-white">
+  <div class="sec-head-row">
+    <div>
+      <div class="eyebrow"><span>¿Cómo Quieres Cocinar Hoy?</span></div>
+      <h2 class="sec-title on-light">Encuentra el Corte <em>Perfecto</em></h2>
+    </div>
+  </div>
+  <div class="cooking-grid">
+    <div class="cooking-card">
+      <div class="cooking-circle">
+        <img class="cooking-card-img" src="images/Grill-image-carnesCl.png" alt="Parrilla" />
+      </div>
+      <div class="cooking-card-body">
+        <div class="cooking-name">Parrilla</div>
+        <div class="cooking-desc">Cortes diseñados para el fuego. Jugosos, con carácter y sabor intenso.</div>
+        <a href="#" class="cooking-link">Ver Cortes →</a>
+      </div>
+    </div>
+    <div class="cooking-card">
+      <div class="cooking-circle">
+        <img class="cooking-card-img" src="images/Pan-image-CarnesCl.png" alt="Sartén" />
+      </div>
+      <div class="cooking-card-body">
+        <div class="cooking-name">Sartén</div>
+        <div class="cooking-desc">Rápidos y sabrosos. Perfectos para el día a día sin perder calidad.</div>
+        <a href="#" class="cooking-link">Ver Cortes →</a>
+      </div>
+    </div>
+    <div class="cooking-card">
+      <div class="cooking-circle">
+        <img class="cooking-card-img" src="images/Pot-image-CarnesCl.png" alt="Olla" />
+      </div>
+      <div class="cooking-card-body">
+        <div class="cooking-name">Olla</div>
+        <div class="cooking-desc">Cocción lenta para sabores profundos. El secreto de los guisos perfectos.</div>
+        <a href="#" class="cooking-link">Ver Cortes →</a>
+      </div>
+    </div>
+    <div class="cooking-card">
+      <div class="cooking-circle">
+        <img class="cooking-card-img" src="images/Oven-image-CarneCl.png" alt="Horno" />
+      </div>
+      <div class="cooking-card-body">
+        <div class="cooking-name">Horno</div>
+        <div class="cooking-desc">Cortes grandes para ocasiones especiales. Resultados espectaculares.</div>
+        <a href="#" class="cooking-link">Ver Cortes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARCAS TICKER ══════════════════════════════════════════════ -->
+<div class="brands-section">
+  <div class="brands-label" translate="no" lang="es">Marcas de <em>Confianza</em></div>
+  <div class="brands-sublabel">Las mejores marcas, solo en Carnes.cl</div>
+  <div class="ticker-track">
+    <div class="ticker-inner">
+      <div class="ticker-set">
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Frival_Negro.png?v=1743691585" alt="Frival" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Torobayo_1bbd7121-fee1-458c-9a89-52630ee0cbdc.png?v=1743691614" alt="Torobayo" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Gorina_25da82b9-b902-43fa-a895-1d8bd5b585c0.png?v=1730857485" alt="Gorina" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_PampaVerde_21903385-ef23-4b12-ac8b-0076a761bbfa.png?v=1730857431" alt="PampaVerde" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Burdeo_2.jpg?v=1774881903" alt="Burdeo" /></div>
+      </div>
+      <div class="ticker-set">
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Frival_Negro.png?v=1743691585" alt="Frival" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Torobayo_1bbd7121-fee1-458c-9a89-52630ee0cbdc.png?v=1743691614" alt="Torobayo" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Gorina_25da82b9-b902-43fa-a895-1d8bd5b585c0.png?v=1730857485" alt="Gorina" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_PampaVerde_21903385-ef23-4b12-ac8b-0076a761bbfa.png?v=1730857431" alt="PampaVerde" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Burdeo_2.jpg?v=1774881903" alt="Burdeo" /></div>
+      </div>
+      <div class="ticker-set">
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Frival_Negro.png?v=1743691585" alt="Frival" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Torobayo_1bbd7121-fee1-458c-9a89-52630ee0cbdc.png?v=1743691614" alt="Torobayo" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Gorina_25da82b9-b902-43fa-a895-1d8bd5b585c0.png?v=1730857485" alt="Gorina" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_PampaVerde_21903385-ef23-4b12-ac8b-0076a761bbfa.png?v=1730857431" alt="PampaVerde" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Burdeo_2.jpg?v=1774881903" alt="Burdeo" /></div>
+      </div>
+      <div class="ticker-set">
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Frival_Negro.png?v=1743691585" alt="Frival" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Torobayo_1bbd7121-fee1-458c-9a89-52630ee0cbdc.png?v=1743691614" alt="Torobayo" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Gorina_25da82b9-b902-43fa-a895-1d8bd5b585c0.png?v=1730857485" alt="Gorina" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_PampaVerde_21903385-ef23-4b12-ac8b-0076a761bbfa.png?v=1730857431" alt="PampaVerde" /></div>
+        <div class="brand-pill"><img src="https://carnes.cl/cdn/shop/files/Logo_Burdeo_2.jpg?v=1774881903" alt="Burdeo" /></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NEWSLETTER ══════════════════════════════════════════════════ -->
+<div class="newsletter-section">
+  <div class="newsletter-eyebrow"><span>Club Carnes.cl</span></div>
+  <h2 class="newsletter-title">Recetas Exclusivas + <em>Ofertas Anticipadas</em></h2>
+  <p class="newsletter-sub">Únete a nuestra comunidad y sé el primero en conocer nuestras promociones semanales.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Tu correo electrónico" />
+    <button class="newsletter-btn">Suscribirme</button>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://carnes.cl/cdn/shop/files/Logo_Carnes_CL_White.png?v=1729785945&width=250" alt="Carnes.cl" />
+      <p>Tu destino premium de carnes en Chile. Cortes seleccionados con origen trazable y frescura garantizada en todo el país.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Categorías</h4>
+      <a href="#">Vacuno</a>
+      <a href="#">Cerdo</a>
+      <a href="#">Aves</a>
+      <a href="#">Hamburguesas y Congelados</a>
+      <a href="#">Pescados y Mariscos</a>
+      <a href="#">Quesos</a>
+    </div>
+    <div class="footer-col">
+      <h4>Información</h4>
+      <a href="#">Sobre Nosotros</a>
+      <a href="#">Política de Envíos</a>
+      <a href="#">Política de Devoluciones</a>
+      <a href="#">Términos y Condiciones</a>
+      <a href="#">Privacidad</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="#">contacto@carnes.cl</a>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Carnes.cl · Todos los derechos reservados</p>
+    <img src="https://carnes.cl/cdn/shop/files/webpay-plus.jpg?v=1614318552&width=150" alt="Webpay Plus" class="footer-payment" />
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
